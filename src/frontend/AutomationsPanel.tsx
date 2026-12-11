@@ -30,6 +30,7 @@ import {
   getBasePath,
   useConfirm,
   LoadingState,
+  copyToClipboard,
 } from "@termix-ssh/plugin-sdk/ui";
 import { Toolbar } from "./panel-toolbar";
 import {
@@ -318,8 +319,9 @@ export function AutomationsPanel({ active = true }: { active?: boolean }) {
               className="shrink-0"
               title={t(`${base}.copied`)}
               onClick={() => {
-                navigator.clipboard?.writeText(webhookUrl);
-                toast.success(t(`${base}.copied`));
+                void copyToClipboard(webhookUrl).then((ok) => {
+                  if (ok) toast.success(t(`${base}.copied`));
+                });
               }}
             >
               <Copy size={14} />
